@@ -17,7 +17,10 @@ class BaseBuilder:
         publish_elem = ET.Element('lastmod')
 
         publish_elem.text = self._format_date(url.last_published_at)
-        loc_elem.text = url.full_url.replace("https://", "https://www.")
+        if "https://www." not in url.full_url:
+            loc_elem.text = url.full_url.replace("https://", "https://www.")
+        else:
+            loc_elem.text = url.full_url
         url_elem.append(loc_elem)
         url_elem.append(publish_elem)
 
@@ -26,8 +29,11 @@ class BaseBuilder:
             lang_elem = ET.Element('xhtml:link')
             lang_elem.attrib['rel'] = 'alternate'
             lang_elem.attrib['hreflang'] = trans.locale.language_code
-            lang_elem.attrib['href'] = trans.full_url.replace("https://", "https://www.")
-
+            if "https://www." not in trans.full_url:
+                loc_elem.text = url.full_url.replace("https://", "https://www.")
+                lang_elem.attrib['href'] = trans.full_url.replace("https://", "https://www.")
+            else:
+                lang_elem.attrib['href'] = trans.full_url
             url_elem.append(lang_elem)
         lang_elem = ET.Element('xhtml:link')
         lang_elem.attrib['rel'] = 'alternate'

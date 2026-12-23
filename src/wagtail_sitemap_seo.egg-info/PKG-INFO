@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: wagtail-sitemap-seo
-Version: 1.5.50
+Version: 1.5.51
 Summary: Sitemap XML generation helpers for Wagtail
 Author: Gerry Mcbride
 License: MIT
